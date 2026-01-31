@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<title>acesso restrito 🖤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    background: linear-gradient(135deg, #2b2d42, #5c5470);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+.screen { display: none; }
+.active { display: block; }
+
+.container {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 50px;
+    border-radius: 25px;
+    max-width: 420px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+}
+
+p {
+    font-size: 18px;
+}
+
+.trento {
+    width: 150px;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+.trento:hover {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+button {
+    margin-top: 12px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#sim {
+    background: #ff4d88;
+    color: white;
+}
+
+#nao {
+    background: #ccc;
+    position: absolute;
+}
+
+.animal {
+    position: fixed;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<!-- LOGIN -->
+<div id="login" class="screen active">
+    <div class="container">
+        <h1>Quem é você? 🖤🤍</h1>
+        <p>acesso restrito apenas para humanos específicos</p>
+
+        <input id="nome" placeholder="digite seu nome" />
+        <br>
+        <button onclick="verificar()">Entrar</button>
+
+        <p id="erro" style="color:#ffb3c6;"></p>
+    </div>
+</div>
+
+<!-- PEDIDO -->
+<div id="pedido" class="screen">
+    <div class="container">
+        <h1>Ei, amor 🥺</h1>
+        <p style="font-size:22px">
+        você...<br>
+        <strong>aceitaria um Trento? 🍫</strong>
+        </p>
+
+        <img class="trento" src="trento.png" alt="Trento">
+        <p>(escolha com sabedoria)</p>
+
+        <button id="sim">SIM 💖</button>
+        <button id="nao">não 💔</button>
+    </div>
+</div>
+
+<script>
+// 🔊 Música global
+const audio = new Audio("musica.mp3");
+audio.loop = true;
+audio.volume = 0.3;
+window.trilha = audio; // referência global
+
+/* LOGIN */
+function verificar() {
+    const nome = document.getElementById("nome").value.trim();
+    const erro = document.getElementById("erro");
+
+    if (nome === "Guileumer") {
+        document.getElementById("login").classList.remove("active");
+        document.getElementById("pedido").classList.add("active");
+        startAnimals();
+        audio.play(); // toca música
+    } else {
+        erro.innerText = "se vc nao for o Guileumer, nem tenta 🐊";
+        document.getElementById("nome").value = "";
+    }
+}
+
+/* BOTÃO NÃO FUGINDO */
+const nao = document.getElementById("nao");
+nao.addEventListener("mouseover", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    nao.style.transform = `translate(${x}px, ${y}px)`;
+});
+nao.addEventListener("click", () => {
+    alert("resposta incorreta 😤 tente novamente");
+});
+
+/* BOTÃO SIM */
+const sim = document.getElementById("sim");
+sim.addEventListener("click", () => {
+
+    document.body.style.background = "linear-gradient(180deg, #000000 0%, #444444 50%, #ffffff 100%)";
+    document.body.style.color = "#111";
+
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-direction:column;
+            font-family:'Playfair Display',serif;
+            text-align:center;
+            padding:40px;
+        ">
+
+            <h1 style="margin-bottom:40px; color:white">
+            se vc chegou até aqui<br>
+            saiba que com grandes poderes vem...
+            </h1>
+
+            <div style="
+                display:flex;
+                flex-direction:column;
+                gap:15px;
+                font-family:'Cormorant Garamond',serif;
+            ">
+
+                <button onclick="resposta('responsabilidades')" style="padding:12px 20px;border-radius:12px;cursor:pointer;">
+                    Grandes responsabilidades
+                </button>
+
+                <button onclick="resposta('dinheiro')" style="padding:12px 20px;border-radius:12px;cursor:pointer;">
+                    uma porrada de dinheiro
+                </button>
+
+                <button onclick="resposta('maluquinha')" style="padding:12px 20px;cursor:pointer;">
+                    uma mulher bem maluquinha................... por você
+                </button>
+
+            </div>
+
+            <p id="msg" style="margin-top:30px;font-size:22px;"></p>
+        </div>
+    `;
+
+    window.resposta = function(tipo){
+        const msg = document.getElementById("msg");
+        if(tipo === "responsabilidades"){
+            msg.innerHTML = `
+                <div style="font-size:120px;color:red;font-weight:bold;line-height:1;">✖</div>
+                <div style="font-size:40px;color:red;">NÃO</div>
+            `;
+        } else if(tipo === "dinheiro"){
+            msg.innerHTML = `
+                <div style="font-size:28px;">bem que eu gostaria 😔💸</div>
+            `;
+        } else if(tipo === "maluquinha"){
+            telaFinal(); // chama a tela final
+        }
+    }
+});
+
+/* TELA FINAL */
+function telaFinal() {
+    document.body.innerHTML = `
+        <div id="final" style="
+            height:100vh;
+            width:100vw;
+            background:black;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            position:relative;
+        ">
+            <img src="foto.jpeg" 
+                 alt="Nós dois" 
+                 style="
+                    max-width:90%;
+                    max-height:90vh;
+                    border-radius:20px;
+                    box-shadow:0 0 30px rgba(255,255,255,0.5);
+                 ">
+        </div>
+    `;
+    startAnimals(); // morcegos e jacarés continuam
+}
+
+/* MORCEGOS + JACARÉS + "TE AMO" */
+function startAnimals() {
+    setInterval(() => {
+        const animal = document.createElement("div");
+        const tipos = ["🦇","🐊","Te amo ❤️"]; // elementos flutuantes
+        const escolhido = tipos[Math.floor(Math.random()*tipos.length)];
+        animal.innerHTML = escolhido;
+        animal.classList.add("animal");
+        animal.style.left = Math.random()*100 + "vw";
+        animal.style.fontSize = (Math.random()*25+18) + "px";
+        animal.style.fontWeight = "bold";
+
+        // muda a cor do "Te amo"
+        if(escolhido === "Te amo ❤️"){
+            animal.style.color = "white";
+        }
+
+        document.body.appendChild(animal);
+        setTimeout(()=>animal.remove(),7000);
+    }, 400);
+}
+
+
+</script>
+
+</body>
+</html>
